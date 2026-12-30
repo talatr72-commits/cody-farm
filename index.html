@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مزرعة كودي</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#7C3AED;padding:12px;color:#fff;text-align:center}
+.card{background:#fff;color:#111;margin:10px auto;padding:14px;border-radius:16px;max-width:480px}
+input{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:18px;text-align:center}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.cell{background:#EDE9FE;border-radius:12px;height:58px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.cell.wall{background:#111;color:#fff}
+.cell.goal{background:#DCFCE7}
+.cmdBtn{padding:12px 8px;border:0;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin:3px;flex:1}
+#myCmds{background:#F3F4F6;padding:10px;border-radius:12px;min-height:52px;font-size:22px}
+.run{background:#22b45a;color:#fff;width:100%;padding:14px;border:0;border-radius:12px;font-weight:900;font-size:18px;margin-top:8px}
+.clear{background:#ff4444;color:#fff;width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;margin-top:6px}
+.avatarBtn{font-size:32px;padding:10px 14px;border:3px solid #ddd;border-radius:14px;background:#fff;cursor:pointer;margin:4px}
+.avatarBtn.sel{border-color:#22b45a;background:#DCFCE7}
+</style>
+</head>
+<body>
+<h2 style="margin:6px">🌾 مزرعة كودي 🤖</h2>
+<div id="nameScreen" class="card">
+<h3 style="margin:0">أهلا يا بطل! 👋</h3>
+<p>اسمك ايه؟</p>
+<input id="childName" placeholder="اكتب اسمك هنا - مثلا يوسف">
+<p>اختار شكلك:</p>
+<div>
+<button class="avatarBtn sel" onclick="pickAvatar(this,'🤖')">🤖</button>
+<button class="avatarBtn" onclick="pickAvatar(this,'🦁')">🦁</button>
+<button class="avatarBtn" onclick="pickAvatar(this,'🐥')">🐥</button>
+<button class="avatarBtn" onclick="pickAvatar(this,'👦')">👦</button>
+<button class="avatarBtn" onclick="pickAvatar(this,'👧')">👧</button>
+</div>
+<button class="run" onclick="startGame()">ابدأ اللعب ▶️</button>
+</div>
+<div id="gameScreen" class="card" style="display:none">
+<h3 id="welcome" style="margin:0">يلا يا بطل!</h3>
+<p id="mission" style="margin:6px">وصل الروبوت للتفاحة 🍎</p>
+<div id="board"></div>
+<p style="margin:4px"><b>أوامري:</b></p>
+<div id="myCmds">لسه محطتش أوامر</div>
+<div style="display:flex;flex-wrap:wrap">
+<button class="cmdBtn" style="background:#DBEAFE" onclick="addCmd('⬆️')">⬆️ قدام</button>
+<button class="cmdBtn" style="background:#FEF3C7" onclick="addCmd('⬇️')">⬇️ ورا</button>
+<button class="cmdBtn" style="background:#DCFCE7" onclick="addCmd('➡️')">➡️ يمين</button>
+<button class="cmdBtn" style="background:#FCE7F3" onclick="addCmd('⬅️')">⬅️ شمال</button>
+<button class="cmdBtn" style="background:#E0E7FF" onclick="addCmd('🔁')">🔁 كرر</button>
+</div>
+<button class="run" onclick="run()">▶️ شغل - نفذ أوامري</button>
+<button class="clear" onclick="reset()">🗑️ امسح وابدأ تاني</button>
+<p id="msg" style="font-weight:800"></p>
+<p id="stars">⭐ النجوم: 0</p>
+</div>
+<script>
+let cmds=[]; let pos={x:0,y:4}; let apple={x:4,y:0};
+let walls=[{x:2,y:2},{x:2,y:3},{x:3,y:2}];
+let myName='بطل'; let myAvatar='🤖'; let stars=0;
+function pickAvatar(btn,em){ myAvatar=em; document.querySelectorAll('.avatarBtn').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); }
+function startGame(){
+  let n=document.getElementById('childName').value.trim();
+  if(n) myName=n;
+  localStorage.setItem('codyName',myName); localStorage.setItem('codyAvatar',myAvatar);
+  document.getElementById('nameScreen').style.display='none';
+  document.getElementById('gameScreen').style.display='block';
+  document.getElementById('welcome').innerText='يلا يا '+myName+'! '+myAvatar;
+  document.getElementById('mission').innerText='يا '+myName+'، وصل '+myAvatar+' للتفاحة 🍎';
+  draw();
+}
+function addCmd(c){ if(c=='🔁' && cmds.length) cmds.push(cmds[cmds.length-1]); else if(c!='🔁') cmds.push(c); showCmds(); }
+function showCmds(){ document.getElementById('myCmds').innerText = cmds.length?cmds.join(' '):'لسه محطتش أوامر'; }
+function draw(){
+  let h='';
+  for(let y=0;y<5;y++){ for(let x=0;x<5;x++){
+    let cls='cell'; let emoji='';
+    if(x==pos.x && y==pos.y){ emoji=myAvatar; }
+    else if(x==apple.x && y==apple.y){ cls+=' goal'; emoji='🍎'; }
+    else if(walls.some(w=>w.x==x && w.y==y)){ cls+=' wall'; emoji='🧱'; }
+    h+=`<div class="${cls}">${emoji}</div>`;
+  }}
+  document.getElementById('board').innerHTML=h;
+}
+function reset(){ cmds=[]; pos={x:0,y:4}; document.getElementById('msg').innerText=''; showCmds(); draw(); }
+async function run(){
+  if(!cmds.length) return alert('حط أوامر الأول يا '+myName+'!');
+  pos={x:0,y:4}; draw();
+  document.getElementById('msg').innerText=myAvatar+' بينفذ أوامر '+myName+'...';
+  for(let c of cmds){
+    await new Promise(r=>setTimeout(r,500));
+    let nx=pos.x, ny=pos.y;
+    if(c=='⬆️') ny--; if(c=='⬇️') ny++; if(c=='➡️') nx++; if(c=='⬅️') nx--;
+    if(nx<0||nx>4||ny<0||ny>4) continue;
+    if(walls.some(w=>w.x==nx && w.y==ny)){ document.getElementById('msg').innerText='💥 أووبس يا '+myName+'! خبط في الحيطة، جرب تاني'; draw(); return; }
+    pos={x:nx,y:ny}; draw();
+    if(pos.x==apple.x && pos.y==apple.y){ stars++; document.getElementById('stars').innerText='⭐ النجوم: '+stars; document.getElementById('msg').innerText='🎉 برافو يا '+myName+'! انت مبرمج شاطر!'; return; }
+  }
+  document.getElementById('msg').innerText='لسه موصلتش يا '+myName+'، جرب ترتيب تاني';
+}
+let saved=localStorage.getItem('codyName'); if(saved){ document.getElementById('childName').value=saved; }
+draw();
+</script>
+</body>
+</html>
