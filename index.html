@@ -3,23 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مزرعة كودي - زجزاج</title>
+<title>مزرعة كودي + سكراتش</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:#E8F5E9;text-align:center;padding:0 10px 20px}
-.header{background:linear-gradient(135deg,#4CAF50,#2E7D32);color:white;padding:15px 10px;border-radius:0 0 25px 25px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.header h1{margin:0;font-size:26px}
-.header p{margin:5px 0 0;opacity:.9;font-size:14px}
+.header{background:linear-gradient(135deg,#4CAF50,#2E7D32);color:white;padding:15px 10px;border-radius:0 0 25px 25px}
+.header h1{margin:0;font-size:26px}.header p{margin:5px 0 0;opacity:.9;font-size:14px}
 .card{background:white;max-width:400px;margin:12px auto;padding:14px;border-radius:20px;box-shadow:0 3px 12px rgba(0,0,0,.1)}
 input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-size:16px;text-align:center}
-.top{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.pill{background:#E8F5E9;border-radius:20px;padding:6px 12px;font-weight:bold;font-size:13px;color:#2E7D32}
+.pill{background:#E8F5E9;border-radius:20px;padding:6px 12px;font-weight:bold;font-size:13px;color:#2E7D32;display:inline-block;margin:3px}
 .pattern-box{background:#FFF3E0;border:2px solid #FF9800;border-radius:18px;padding:10px;max-width:400px;margin:12px auto}
-.pattern-box b{color:#E65100}
-#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:380px;margin:12px auto;background:#7CB342;padding:8px;border-radius:18px;border:4px solid #33691E;box-shadow:0 4px 12px rgba(0,0,0,.2);direction:ltr}
-.cell{aspect-ratio:1;background:#DCEDC8;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;border:1px solid #AED581}
-.cell.wall{background:#8D6E63;background-image:linear-gradient(#8D6E63,#6D4C41);border:1px solid #5D4037}
-.cell.goal{background:#FFEB3B;border:2px solid #F9A825;animation:pulse 1s infinite}
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:380px;margin:12px auto;background:#7CB342;padding:8px;border-radius:18px;border:4px solid #33691E;direction:ltr}
+.cell{aspect-ratio:1;background:#DCEDC8;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;border:1px solid #AED581;cursor:pointer}
+.cell.wall{background:#8D6E63}.cell.goal{background:#FFEB3B;border:2px solid #F9A825;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .cell.hero{background:#A5D6A7!important;border:3px solid #1B5E20!important}
 #msg{font-size:17px;font-weight:bold;min-height:24px;color:#2E7D32}
@@ -27,82 +23,102 @@ input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-si
 .cmd{display:inline-block;background:#2196F3;color:white;padding:6px 11px;border-radius:20px;margin:3px;font-size:14px}
 .pcmd{display:inline-block;background:#FF9800;color:white;padding:6px 11px;border-radius:20px;margin:3px;font-size:14px}
 .btn{border:none;padding:13px 16px;border-radius:14px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px;color:white;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.b-blue{background:#2196F3}.b-green{background:#43A047}.b-orange{background:#FB8C00}.b-purple{background:#8E24AA}.b-gold{background:#FFB300;color:#333}
-.tab{padding:10px 18px;border-radius:20px;background:#E0E0E0;font-weight:bold;cursor:pointer;display:inline-block;margin:5px;font-size:14px}
-.tab.active{background:#43A047;color:white}
+.b-blue{background:#2196F3}.b-green{background:#43A047}.b-orange{background:#FB8C00}.b-purple{background:#8E24AA}.b-gold{background:#FFB300;color:#333}.b-gray{background:#78909C}.b-red{background:#E53935}.b-scratch{background:#FF8C1A}
+.tab{padding:10px 14px;border-radius:20px;background:#E0E0E0;font-weight:bold;cursor:pointer;display:inline-block;margin:4px;font-size:13px}
+.tab.active{background:#43A047;color:white}.tab.locked{background:#BDBDBD;color:#666}
 .hidden{display:none}
 #cert{border:4px solid #FFB300;background:#FFFEF0;padding:20px;border-radius:20px;max-width:400px;margin:15px auto}
+.progress{height:10px;background:#E0E0E0;border-radius:10px;max-width:380px;margin:8px auto;overflow:hidden}
+.progress div{height:100%;background:#4CAF50;width:0%;transition:width .5s}
+.levelBtn{display:inline-block;width:38px;height:38px;line-height:38px;border-radius:50%;background:#E0E0E0;margin:3px;font-weight:bold;cursor:pointer}
+.levelBtn.done{background:#4CAF50;color:white}.levelBtn.current{background:#FF9800;color:white}
+.lesson{background:#FFF8E1;border:2px solid #FF8C1A;border-radius:15px;padding:12px;margin:8px 0;text-align:right}
+.lesson b{color:#E65100}
 </style>
 </head>
 <body>
-<div class="header"><h1>💚 مزرعة كودي 🦁</h1><p>اتعلم البرمجة باللعب - امشي زجزاج ووصل للتفاحة 🍎</p></div>
+<div class="header"><h1>💚 مزرعة كودي 🦁 + 🐱 سكراتش</h1><p>اتعلم البرمجة - وبعدين اصنع لعبتك بنفسك</p></div>
 
 <div id="startScreen" class="card">
 <h2 style="color:#2E7D32">أهلا بيك يا بطل! 👋</h2>
-<input id="playerName" placeholder="اكتب اسمك... مثلا: رضا" />
+<input id="playerName" placeholder="اكتب اسمك..." />
 <br><br><button class="btn b-green" onclick="startGame()">ابدأ اللعب ▶️</button>
-<p style="color:#888;font-size:13px">12 مرحلة + 4 زجزاج + شهادة بطل 🏆</p>
+<p style="color:#888;font-size:13px">مبتدئ ➜ متوسط ➜ صعب ➜ سكراتش</p>
 </div>
 
 <div id="gameScreen" class="hidden">
 <div style="margin-top:10px">
-<span class="tab active" id="tabNormal" onclick="switchMode('normal')">🏡 عادية</span>
-<span class="tab" id="tabZig" onclick="switchMode('zig')">⚡ زجزاج</span>
-</div>
-<div class="card"><div class="top"><div class="pill">👋 <span id="showName">بطل</span></div><div class="pill" id="levelTitle">المرحلة 1</div><div class="pill">⭐ <span id="totalStars">0</span></div><div class="pill"><span id="levelNum">1</span> / <span id="totalLevels">12</span></div></div></div>
-
-<div id="zigInfo" class="hidden pattern-box"><b>⚡ قلد الزجزاج ده!</b><br><span style="font-size:12px;color:#888">دوس نفس الترتيب بالظبط</span><div id="pattern"></div><div style="font-size:13px">تقدمك: <b id="zigProgress">0 / 0</b></div></div>
-
-<div id="grid"></div>
-<div id="msg">رتب الأوامر ودوس تشغيل ▶️</div>
-<div id="commands">لسه مفيش أوامر - دوس على الزراير تحت</div>
-<div>
-<button class="btn b-blue" onclick="addCmd('⬆️ قدام')">⬆️ قدام</button>
-<button class="btn b-blue" onclick="addCmd('⬅️ شمال')">⬅️ شمال</button>
-<button class="btn b-blue" onclick="addCmd('➡️ يمين')">➡️ يمين</button>
-<button class="btn b-blue" onclick="addCmd('⬇️ ورا')">⬇️ ورا</button>
-</div>
-<div><button class="btn b-green" onclick="run()">▶️ شغل - نفذ أوامري</button><button class="btn b-orange" onclick="resetCmds()">🔄 امسح</button><button class="btn b-gold" onclick="showHint()">💡 الحل</button></div>
-<div><button class="btn b-purple" onclick="prevLevel()">⬅️ قبلها</button><button class="btn b-purple" onclick="nextLevel()">بعدها ➡️</button></div>
-<div id="levelStars" style="font-size:22px"></div>
+<span class="tab active" id="tabBeg" onclick="switchMode('beginner')">🟢 مبتدئ</span>
+<span class="tab locked" id="tabMid" onclick="switchMode('medium')">🟡 متوسط 🔒</span>
+<span class="tab locked" id="tabHard" onclick="switchMode('hard')">🔴 صعب 🔒</span>
+<span class="tab" id="tabFree" onclick="switchMode('free')">🛠️ برنامجي</span>
+<span class="tab" id="tabScratch" onclick="switchMode('scratch')" style="background:#FF8C1A;color:white">🐱 سكراتش</span>
 </div>
 
-<div id="certScreen" class="hidden"><div id="cert"><div style="font-size:50px">🦁💚</div><h2>🏆 شهادة بطل 🏆</h2><p>البطل</p><h1 id="certName" style="color:#2E7D32">رضا</h1><p>خلص كل المراحل + الزجزاج!</p><p><b><span id="certStars">0</span> نجمة ⭐</b></p><p><b>مبرمج صغير محترف 👨‍💻</b></p></div><button class="btn b-green" onclick="window.print()">🖨️ اطبع</button><br><button class="btn b-orange" onclick="location.reload()">🔄 العب تاني</button></div>
+<!-- شاشة سكراتش -->
+<div id="scratchScreen" class="hidden">
+<div class="card" style="border:3px solid #FF8C1A">
+<h2 style="color:#FF8C1A">🐱 اتعلم سكراتش - اصنع لعبتك!</h2>
+<p>سكراتش بيركب مكعبات زي الليجو، مش بيكتب كود</p>
+<button class="btn b-scratch" onclick="window.open('https://scratch.mit.edu/projects/editor/','_blank')">🚀 افتح سكراتش وابدأ لعبتك</button>
+<button class="btn b-blue" onclick="window.open('https://scratch.mit.edu/','_blank')">🌐 موقع سكراتش</button>
+</div>
+<div class="card"><div class="lesson"><b>📚 الدرس 1: كودي بيجمع التفاح 🍎</b><br>1- افتح سكراتش ودوس Create<br>2- اختار القطة 🐱 والتفاحة 🍎<br>3- ركب: <span style="background:#FFD500;padding:2px 6px;border-radius:8px">لما تدوس العلم الأخضر</span> + <span style="background:#4C97FF;color:white;padding:2px 6px;border-radius:8px">تحرك 10</span><br>4- لو لمس التفاحة؟ زود النقطة 1<br>5- دوس العلم الأخضر 🚩 وجرب!</div>
+<div class="lesson"><b>📚 الدرس 2: كودي بيهرب من الحيطة 🧱</b><br>1- حط حيطة بنية 🧱<br>2- ركب: لو لمس الحيطة؟ ارجع 20 خطوة + قول "أوووف!"<br>3- جرب تخلي كودي يهرب من غير ما يخبط!</div>
+<div class="lesson"><b>📚 الدرس 3: اعمل لعبتك انت! 🎮</b><br>فكر في لعبة نفسك فيها، ارسم الشخصية، ركب المكعبات، وابعتها لصحابك!<br>مثال: قطة بتجمع نجوم، أو سمكة بتهرب من القرش 🦈</div>
+<button class="btn b-green" onclick="switchMode('beginner')">🔙 ارجع لمزرعة كودي</button>
+</div>
+</div>
+
+<div id="normalGame">
+<div class="card"><div><span class="pill">👋 <span id="showName">بطل</span></span><span class="pill" id="levelTitle">مبتدئ 1</span><span class="pill">⭐ <span id="totalStars">0</span></span><span class="pill"><span id="levelNum">1</span> / <span id="totalLevels">20</span></span></div><div class="progress"><div id="progBar"></div></div><div id="levelHint" style="font-size:13px;color:#666"></div><div id="levelMap"></div></div>
+<div id="freeInfo" class="hidden card" style="background:#E3F2FD;border:2px solid #2196F3"><b>🛠️ اصنع برنامجك!</b><br><span style="font-size:13px">دوس على أي مربع عشان تحط حيطة 🧱، ودوس تاني تشيلها</span><br><button class="btn b-blue" onclick="setFreeTool('wall')">🧱 حيطة</button><button class="btn b-orange" onclick="setFreeTool('goal')">🍎 هدف</button><button class="btn b-red" onclick="clearFree()">🔄 امسح</button><div>أداتك: <b id="freeToolName">حيطة 🧱</b></div></div>
+<div id="zigInfo" class="hidden pattern-box"><b>⚡ قلد الزجزاج!</b><div id="pattern"></div><div>تقدمك: <b id="zigProgress">0 / 0</b></div></div>
+<div id="grid"></div><div id="msg">رتب الأوامر ودوس تشغيل ▶️</div><div id="commands">لسه مفيش أوامر</div>
+<div><button class="btn b-blue" onclick="addCmd('⬆️ قدام')">⬆️ قدام</button><button class="btn b-blue" onclick="addCmd('⬅️ شمال')">⬅️ شمال</button><button class="btn b-blue" onclick="addCmd('➡️ يمين')">➡️ يمين</button><button class="btn b-blue" onclick="addCmd('⬇️ ورا')">⬇️ ورا</button></div>
+<div><button class="btn b-green" onclick="run()">▶️ شغل</button><button class="btn b-orange" onclick="resetCmds()">🔄 امسح</button></div>
+<div><button class="btn b-gold" onclick="showHint()">💡 الحل</button><button class="btn b-gold" onclick="showCert()">🏆 شهادتي</button><button class="btn b-gray" id="soundBtn" onclick="toggleSound()">🔊 الصوت</button></div>
+<div><button class="btn b-purple" onclick="prevLevel()">⬅️ قبلها</button><button class="btn b-purple" onclick="nextLevel()">بعدها ➡️</button></div><div id="levelStars" style="font-size:22px"></div>
+</div>
+</div>
+
+<div id="certScreen" class="hidden"><div id="cert"><div style="font-size:50px">🦁💚</div><h2>🏆 شهادة <span id="certLevel">مبتدئ</span> 🏆</h2><p>البطل</p><h1 id="certName" style="color:#2E7D32">رضا</h1><p id="certText">خلص مستوى المبتدئ!</p><p><b><span id="certStars">0</span> نجمة ⭐</b></p></div><button class="btn b-green" onclick="window.print()">🖨️ اطبع</button><br><button class="btn b-orange" onclick="backToGame()">🔙 ارجع</button></div>
 
 <script>
-function playSound(t){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);if(t=='win'){o.frequency.setValueAtTime(523,c.currentTime);o.frequency.setValueAtTime(659,c.currentTime+0.15);o.frequency.setValueAtTime(784,c.currentTime+0.3);}if(t=='lose'){o.frequency.setValueAtTime(200,c.currentTime);o.frequency.setValueAtTime(120,c.currentTime+0.2);}if(t=='move'){o.frequency.setValueAtTime(400,c.currentTime);}o.start();g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.5);o.stop(c.currentTime+0.5);}catch(e){}}
-let normal=[
-{title:"1: التفاحة 🍎",start:[5,0],goal:[0,5],e:"🍎",walls:[]},
-{title:"2: الزرع 💧",start:[5,0],goal:[1,4],e:"🌱",walls:[[3,2],[3,3]]},
-{title:"3: الفراخ 🐔",start:[5,5],goal:[0,0],e:"🐔",walls:[[2,2],[3,3],[4,1]]},
-{title:"4: الجزر 🥕",start:[0,0],goal:[5,5],e:"🥕",walls:[[2,1],[2,2],[2,3],[4,4]]},
-{title:"5: المتاهة 🧩",start:[5,0],goal:[0,5],e:"🏆",walls:[[1,1],[1,2],[1,3],[1,4],[3,1],[3,2],[3,3],[4,4]]},
-{title:"6: البطل 🏆",start:[5,5],goal:[0,0],e:"👑",walls:[[1,3],[2,3],[3,3],[3,1],[3,2],[5,2]]},
-{title:"7: الفراولة 🍓",start:[0,5],goal:[5,0],e:"🍓",walls:[[2,0],[2,1],[2,2],[2,3],[4,2],[4,3]]},
-{title:"8: القرع 🎃",start:[5,2],goal:[0,2],e:"🎃",walls:[[1,1],[1,3],[3,1],[3,3],[4,0],[4,4]]},
-{title:"9: البيض 🥚",start:[0,0],goal:[5,5],e:"🥚",walls:[[1,2],[2,2],[3,2],[3,4],[4,4]]},
-{title:"10: العسل 🍯",start:[5,0],goal:[0,3],e:"🍯",walls:[[2,1],[2,3],[2,5],[4,1],[4,3],[4,5]]},
-{title:"11: المتاهة الكبيرة 🌀",start:[5,5],goal:[0,0],e:"💎",walls:[[2,0],[2,1],[2,2],[3,4],[4,4],[5,4]]},
-{title:"12: الكنز 💰",start:[5,0],goal:[0,5],e:"💰",walls:[[1,1],[1,4],[2,2],[3,1],[3,3],[4,4],[2,4]]},
-];
-let zig=[
-{title:"زجزاج 1 ⚡",start:[5,0],goal:[0,5],e:"🍎",walls:[[1,1],[1,3],[3,1],[3,3],[4,2]],pattern:["قدام","يمين","قدام","يمين","قدام","يمين","قدام","يمين","قدام"]},
-{title:"زجزاج 2 ⚡⚡",start:[5,0],goal:[0,5],e:"🌟",walls:[[1,0],[1,2],[1,4],[3,1],[3,3],[3,5],[4,0],[4,2],[4,4]],pattern:["قدام","يمين","قدام","يمين","قدام","يمين","قدام","يمين","قدام","يمين"]},
-{title:"زجزاج 3 ⚡⚡⚡",start:[5,5],goal:[0,0],e:"👑",walls:[[1,1],[1,3],[2,4],[3,1],[3,3],[4,2],[4,4]],pattern:["قدام","شمال","قدام","شمال","قدام","شمال","قدام","شمال","قدام","شمال"]},
-{title:"زجزاج 4 🏆",start:[5,0],goal:[0,0],e:"💎",walls:[[1,1],[1,3],[1,5],[3,0],[3,2],[3,4],[4,1],[4,3]],pattern:["قدام","يمين","قدام","شمال","قدام","يمين","قدام","شمال","قدام","شمال"]},
-];
-let mode='normal',cur=0,cmds=[],pos=[5,0],stars=0,name="بطل";
-function getLevels(){return mode=='normal'?normal:zig;}
-function startGame(){let v=document.getElementById('playerName').value.trim(); if(v) name=v; document.getElementById('showName').innerText=name; document.getElementById('startScreen').classList.add('hidden'); document.getElementById('gameScreen').classList.remove('hidden'); pos=[...getLevels()[0].start]; draw();}
-function switchMode(m){mode=m; cur=0; resetCmds(); document.getElementById('tabNormal').className='tab'+(m=='normal'?' active':''); document.getElementById('tabZig').className='tab'+(m=='zig'?' active':''); document.getElementById('zigInfo').classList.toggle('hidden',m!='zig'); document.getElementById('totalLevels').innerText=getLevels().length; pos=[...getLevels()[0].start]; draw();}
-function draw(){let L=getLevels()[cur]; document.getElementById('levelTitle').innerText=L.title; document.getElementById('levelNum').innerText=cur+1; document.getElementById('totalLevels').innerText=getLevels().length; if(mode=='zig'){document.getElementById('pattern').innerHTML=L.pattern.map(p=>'<span class="pcmd">'+(p=='قدام'?'⬆️ ':p=='يمين'?'➡️ ':p=='شمال'?'⬅️ ':'⬇️ ')+p+'</span>').join(''); document.getElementById('zigProgress').innerText=cmds.length+' / '+L.pattern.length;} let g=document.getElementById('grid'); g.innerHTML=""; for(let r=0;r<6;r++) for(let c=0;c<6;c++){let d=document.createElement('div'); d.className='cell'; let w=L.walls.some(x=>x[0]==r&&x[1]==c); if(w){d.classList.add('wall'); d.innerText='🧱';} else if(r==L.goal[0]&&c==L.goal[1]){d.classList.add('goal'); d.innerText=L.e;} else if(r==pos[0]&&c==pos[1]){d.classList.add('hero'); d.innerText='🦁';} g.appendChild(d);}}
-function addCmd(c){cmds.push(c); renderCmds(); playSound('move'); if(mode=='zig') draw();}
-function renderCmds(){document.getElementById('commands').innerHTML=cmds.length?cmds.map(c=>'<span class="cmd">'+c+'</span>').join(''):'لسه مفيش أوامر - دوس على الزراير تحت';}
+let audioCtx=null,soundOn=true;
+function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} if(audioCtx&&audioCtx.state=='suspended') audioCtx.resume();}
+document.addEventListener('click',initAudio); document.addEventListener('touchstart',initAudio);
+function toggleSound(){soundOn=!soundOn; document.getElementById('soundBtn').innerText=soundOn?'🔊 الصوت':'🔇 الصوت'; if(soundOn) playTone(600,0.15);}
+function playTone(f,d,dl=0,ty='sine'){if(!soundOn) return; initAudio(); if(!audioCtx) return; let t=audioCtx.currentTime+dl; let o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=ty; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0.25,t); g.gain.exponentialRampToValueAtTime(0.001,t+d); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+d);}
+function playSound(t){if(t=='win'){playTone(523,0.2,0);playTone(659,0.2,0.18);playTone(784,0.3,0.36);playTone(1046,0.4,0.54,'triangle');} else if(t=='lose'){playTone(220,0.25,0,'sawtooth');playTone(150,0.35,0.2,'sawtooth');} else if(t=='move'){playTone(500,0.12);} else if(t=='click'){playTone(700,0.08);}}
+let emojis=["🍎","🌱","🐔","🥕","🍓","🎃","🥚","🍯","💎","👑"];
+function makeLevels(count,type){let arr=[]; for(let i=0;i<count;i++){let lvl=i+1; let start=i%2==0?[5,0]:[5,5]; let goal=i%2==0?[0,5]:[0,0]; let walls=[],pattern=null,isZig=false,hint=""; if(type=='beginner'){let n=lvl<=5?0:lvl<=10?1:2; for(let w=0;w<n;w++){let r=2+Math.floor(Math.random()*2),c=2+Math.floor(Math.random()*2); if(!walls.some(x=>x[0]==r&&x[1]==c)) walls.push([r,c]);} hint="مبتدئ - امشي على طول";} else if(type=='medium'){isZig=true; let len=5+Math.floor(i/5)*2; pattern=[]; let dir=i%2==0; for(let k=0;k<len;k++){if(k%2==0) pattern.push("قدام"); else pattern.push(dir?"يمين":"شمال");} for(let r=1;r<=4;r++) for(let c=1;c<=4;c++){if((r+c)%2==0&&Math.random()>0.5) walls.push([r,c]);} walls=walls.filter(w=>!(w[0]==start[0]&&w[1]==start[1])&&!(w[0]==goal[0]&&w[1]==goal[1])); hint="متوسط - زجزاج! قلد النموذج";} else {isZig=i%2==0; let len=7+Math.floor(i/4)*2; if(isZig){pattern=[]; let dir=i%2==0; for(let k=0;k<len;k++){if(k%2==0) pattern.push("قدام"); else pattern.push(dir?"يمين":"شمال");}} for(let w=0;w<5+Math.floor(i/5);w++){let r=1+Math.floor(Math.random()*4),c=1+Math.floor(Math.random()*4); if(!walls.some(x=>x[0]==r&&x[1]==c)) walls.push([r,c]);} walls=walls.filter(w=>!(w[0]==start[0]&&w[1]==start[1])&&!(w[0]==goal[0]&&w[1]==goal[1])); hint="صعب 🔥 - فكر كويس!";} arr.push({title:(type=='beginner'?"🟢 مبتدئ ":type=='medium'?"🟡 متوسط ":"🔴 صعب ")+lvl,start,goal,e:emojis[i%emojis.length],walls,pattern,hint,isZig});} return arr;}
+let beginner=makeLevels(20,'beginner'), medium=makeLevels(20,'medium'), hard=makeLevels(20,'hard');
+let freeLevel={title:"🛠️ برنامجي",start:[5,0],goal:[0,5],e:"🍎",walls:[],pattern:null,hint:"انت اللي صممتها!",isZig:false};
+let mode='beginner',cur=0,cmds=[],pos=[5,0],stars=0,name="بطل",unlocked={beginner:true,medium:false,hard:false},finished={beginner:0,medium:0,hard:0},freeTool='wall';
+function getLevels(){return mode=='beginner'?beginner:mode=='medium'?medium:mode=='hard'?hard:[freeLevel];}
+function startGame(){initAudio(); playSound('win'); let v=document.getElementById('playerName').value.trim(); if(v) name=v; document.getElementById('showName').innerText=name; document.getElementById('startScreen').classList.add('hidden'); document.getElementById('gameScreen').classList.remove('hidden'); updateTabs(); pos=[...getLevels()[0].start]; draw();}
+function updateTabs(){document.getElementById('tabMid').className='tab'+(mode=='medium'?' active':'')+(unlocked.medium?'':' locked'); document.getElementById('tabHard').className='tab'+(mode=='hard'?' active':'')+(unlocked.hard?'':' locked'); document.getElementById('tabMid').innerText=unlocked.medium?'🟡 متوسط (20)':'🟡 متوسط 🔒'; document.getElementById('tabHard').innerText=unlocked.hard?'🔴 صعب (20)':'🔴 صعب 🔒'; document.getElementById('tabBeg').className='tab'+(mode=='beginner'?' active':''); document.getElementById('tabFree').className='tab'+(mode=='free'?' active':''); document.getElementById('tabScratch').className='tab'+(mode=='scratch'?' active':'');}
+function switchMode(m){
+if(m=='medium'&&!unlocked.medium){alert('🔒 خلص المبتدئ الأول!'); return;}
+if(m=='hard'&&!unlocked.hard){alert('🔒 خلص المتوسط الأول!'); return;}
+playSound('click'); mode=m; updateTabs();
+if(m=='scratch'){document.getElementById('scratchScreen').classList.remove('hidden'); document.getElementById('normalGame').classList.add('hidden'); return;}
+document.getElementById('scratchScreen').classList.add('hidden'); document.getElementById('normalGame').classList.remove('hidden');
+cur=0; resetCmds(); document.getElementById('freeInfo').classList.toggle('hidden',m!='free'); document.getElementById('totalLevels').innerText=getLevels().length; pos=[...getLevels()[0].start]; draw();
+}
+function setFreeTool(t){freeTool=t; document.getElementById('freeToolName').innerText=t=='wall'?'حيطة 🧱':'هدف 🍎'; playSound('click');}
+function clearFree(){freeLevel.walls=[]; freeLevel.goal=[0,5]; resetCmds();}
+function draw(){let L=getLevels()[cur]; document.getElementById('levelTitle').innerText=L.title; document.getElementById('levelNum').innerText=mode=='free'?1:cur+1; document.getElementById('totalLevels').innerText=mode=='free'?1:getLevels().length; document.getElementById('levelHint').innerText=L.hint||""; document.getElementById('progBar').style.width=Math.round((cur+1)/getLevels().length*100)+"%"; let map=document.getElementById('levelMap'); map.innerHTML=""; if(mode!='free'){for(let i=0;i<getLevels().length;i++){let s=document.createElement('span'); s.className='levelBtn'+(i==cur?' current':'')+(i<finished[mode]?' done':''); s.innerText=i+1; s.onclick=()=>{cur=i; resetCmds();}; map.appendChild(s);}} let showZig=L.isZig; document.getElementById('zigInfo').classList.toggle('hidden',!showZig); if(showZig){document.getElementById('pattern').innerHTML=L.pattern.map(p=>'<span class="pcmd">'+(p=='قدام'?'⬆️ ':p=='يمين'?'➡️ ':p=='شمال'?'⬅️ ':'⬇️ ')+p+'</span>').join(''); document.getElementById('zigProgress').innerText=cmds.length+' / '+L.pattern.length;} let g=document.getElementById('grid'); g.innerHTML=""; for(let r=0;r<6;r++) for(let c=0;c<6;c++){let d=document.createElement('div'); d.className='cell'; let w=L.walls.some(x=>x[0]==r&&x[1]==c); if(w){d.classList.add('wall'); d.innerText='🧱';} else if(r==L.goal[0]&&c==L.goal[1]){d.classList.add('goal'); d.innerText=L.e;} else if(r==pos[0]&&c==pos[1]){d.classList.add('hero'); d.innerText='🦁';} d.onclick=()=>{if(mode=='free'){if(freeTool=='wall'){let idx=L.walls.findIndex(x=>x[0]==r&&x[1]==c); if(idx>=0) L.walls.splice(idx,1); else L.walls.push([r,c]);} else L.goal=[r,c]; pos=[...L.start]; draw(); playSound('click');}}; g.appendChild(d);}}
+function addCmd(c){initAudio(); cmds.push(c); renderCmds(); playSound('move'); if(getLevels()[cur].isZig) draw();}
+function renderCmds(){document.getElementById('commands').innerHTML=cmds.length?cmds.map(c=>'<span class="cmd">'+c+'</span>').join(''):'لسه مفيش أوامر';}
 function resetCmds(){cmds=[]; renderCmds(); pos=[...getLevels()[cur].start]; draw();}
-function showHint(){let L=getLevels()[cur]; if(mode=='zig'){cmds=L.pattern.map(p=> p=='قدام'?'⬆️ قدام':p=='يمين'?'➡️ يمين':p=='شمال'?'⬅️ شمال':'⬇️ ورا'); renderCmds(); draw(); document.getElementById('msg').innerText='ده الحل يا '+name+'! دوس شغل وشوف كودي بيمشي زجزاج!';} else alert('التلميح في الزجزاج بس!');}
-function nextLevel(){if(cur<getLevels().length-1){cur++; resetCmds();}}
-function prevLevel(){if(cur>0){cur--; resetCmds();}}
-async function run(){let L=getLevels()[cur]; pos=[...L.start]; draw(); document.getElementById('msg').innerText='كودي بيمشي... 🦁'; await new Promise(r=>setTimeout(r,500)); if(mode=='zig'){let ok=true; for(let i=0;i<L.pattern.length;i++){if(!(cmds[i]||"").includes(L.pattern[i])) ok=false;} if(!ok){document.getElementById('msg').innerText='😅 مش نفس الزجزاج! قلد النموذج البرتقالي بالظبط'; playSound('lose'); return;}} for(let cmd of cmds){if(cmd.includes('قدام')) pos[0]=Math.max(0,pos[0]-1); if(cmd.includes('ورا')) pos[0]=Math.min(5,pos[0]+1); if(cmd.includes('يمين')) pos[1]=Math.min(5,pos[1]+1); if(cmd.includes('شمال')) pos[1]=Math.max(0,pos[1]-1); draw(); playSound('move'); await new Promise(r=>setTimeout(r,450)); let hit=L.walls.some(w=>w[0]==pos[0]&&w[1]==pos[1]); if(hit){document.getElementById('msg').innerText='💥 خبطت يا '+name+'! امشي بين الحيطان'; playSound('lose'); return;}} if(pos[0]==L.goal[0]&&pos[1]==L.goal[1]){stars+=3; document.getElementById('totalStars').innerText=stars; document.getElementById('levelStars').innerText='⭐⭐⭐'; document.getElementById('msg').innerText='🎉 برافو يا '+name+'!'; playSound('win'); setTimeout(()=>{if(cur<getLevels().length-1){cur++; resetCmds(); document.getElementById('msg').innerText='اللي بعده يا '+name+'! 💪';} else {if(mode=='zig'){document.getElementById('gameScreen').classList.add('hidden'); document.getElementById('certScreen').classList.remove('hidden'); document.getElementById('certName').innerText=name; document.getElementById('certStars').innerText=stars;} else {cur=0; resetCmds();}}},1600);} else {document.getElementById('msg').innerText='😅 لسه موصلتش يا '+name; playSound('lose');}}
+function showCert(){playSound('win'); document.getElementById('gameScreen').classList.add('hidden'); document.getElementById('certScreen').classList.remove('hidden'); document.getElementById('certName').innerText=name; document.getElementById('certStars').innerText=stars; let lvl=mode=='beginner'?'مبتدئ':mode=='medium'?'متوسط':mode=='hard'?'صعب':'مبرمج'; document.getElementById('certLevel').innerText=lvl; document.getElementById('certText').innerText='خلص مستوى '+lvl+'!';}
+function backToGame(){document.getElementById('certScreen').classList.add('hidden'); document.getElementById('gameScreen').classList.remove('hidden');}
+function showHint(){let L=getLevels()[cur]; if(L.isZig){cmds=L.pattern.map(p=> p=='قدام'?'⬆️ قدام':p=='يمين'?'➡️ يمين':p=='شمال'?'⬅️ شمال':'⬇️ ورا'); renderCmds(); draw(); document.getElementById('msg').innerText='ده الحل يا '+name+'!';} else alert('التلميح في الزجزاج بس!');}
+function nextLevel(){if(mode=='free'||mode=='scratch') return; if(cur<getLevels().length-1){cur++; resetCmds();}}
+function prevLevel(){if(mode=='free'||mode=='scratch') return; if(cur>0){cur--; resetCmds();}}
+async function run(){initAudio(); let L=getLevels()[cur]; pos=[...L.start]; draw(); document.getElementById('msg').innerText='كودي بيمشي... 🦁'; await new Promise(r=>setTimeout(r,500)); if(L.isZig){let ok=true; for(let i=0;i<L.pattern.length;i++){if(!(cmds[i]||"").includes(L.pattern[i])) ok=false;} if(!ok){document.getElementById('msg').innerText='😅 مش نفس الزجزاج!'; playSound('lose'); return;}} for(let cmd of cmds){if(cmd.includes('قدام')) pos[0]=Math.max(0,pos[0]-1); if(cmd.includes('ورا')) pos[0]=Math.min(5,pos[0]+1); if(cmd.includes('يمين')) pos[1]=Math.min(5,pos[1]+1); if(cmd.includes('شمال')) pos[1]=Math.max(0,pos[1]-1); draw(); playSound('move'); await new Promise(r=>setTimeout(r,400)); let hit=L.walls.some(w=>w[0]==pos[0]&&w[1]==pos[1]); if(hit){document.getElementById('msg').innerText='💥 خبطت يا '+name+'!'; playSound('lose'); return;}} if(pos[0]==L.goal[0]&&pos[1]==L.goal[1]){stars+=3; document.getElementById('totalStars').innerText=stars; document.getElementById('levelStars').innerText='⭐⭐⭐'; document.getElementById('msg').innerText='🎉 برافو يا '+name+'!'; playSound('win'); if(mode=='free'){document.getElementById('msg').innerText='🎉 برنامجك اشتغل! انت عملت لعبة لوحدك!'; return;} if(cur+1>finished[mode]) finished[mode]=cur+1; setTimeout(()=>{if(cur<getLevels().length-1){cur++; resetCmds(); document.getElementById('msg').innerText='اللي بعده يا '+name+'! 💪';} else {showCert(); if(mode=='beginner'&&!unlocked.medium){unlocked.medium=true; alert('🎉 فتحت المتوسط!');} else if(mode=='medium'&&!unlocked.hard){unlocked.hard=true; alert('🎉 فتحت الصعب!');} else if(mode=='hard'){alert('🏆 خلصت كله! روح سكراتش واصنع لعبتك!');} updateTabs();}},1600);} else {document.getElementById('msg').innerText='😅 لسه موصلتش يا '+name; playSound('lose');}}
 </script>
 </body>
 </html>
