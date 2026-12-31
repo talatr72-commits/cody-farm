@@ -55,18 +55,19 @@ input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-si
 <span class="tab" id="tabScratch" onclick="switchMode('scratch')" style="background:#FF8C1A;color:white">🐱 سكراتش عربي</span>
 </div>
 
-<!-- شاشة سكراتش عربي -->
 <div id="scratchScreen" class="hidden">
 <div class="card" style="border:3px solid #FF8C1A">
-<h2 style="color:#FF8C1A">🐱 اتعلم سكراتش بالعربي - اصنع لعبتك!</h2>
-<p>سكراتش بيركب مكعبات زي الليجو، مش بيكتب كود - ودلوقتي بالعربي!</p>
-<button class="btn b-scratch" onclick="window.open('https://scratch.mit.edu/projects/editor/?locale=ar','_blank')">🚀 افتح سكراتش بالعربي وابدأ لعبتك</button>
-<button class="btn b-blue" onclick="window.open('https://scratch.mit.edu/?locale=ar','_blank')">🌐 موقع سكراتش بالعربي</button>
-<p style="font-size:12px;color:#888">هيفتح بالعربي على طول من غير ما تغير اللغة</p>
+<h2 style="color:#FF8C1A">🐱 اتعلم سكراتش بالعربي</h2>
+<p>بيركب مكعبات زي الليجو - وبالعربي!</p>
+<button class="btn b-scratch" onclick="window.open('https://scratch.mit.edu/projects/editor/?locale=ar','_blank')">🚀 افتح محرر سكراتش بالعربي</button>
+<button class="btn b-blue" onclick="window.open('https://scratch.mit.edu/?locale=ar','_blank')">🌍 موقع سكراتش بالعربي</button>
+<p style="font-size:13px;color:#E65100;font-weight:bold;background:#FFF3E0;padding:8px;border-radius:10px">⚠️ لو فتح انجليزي: دوس على 🌍 اللي فوق في المحرر نفسه واختار العربية - هيثبت على طول!</p>
+<button class="btn b-gold" onclick="showScratchCert()">🏆 شهادة سكراتش</button>
 </div>
-<div class="card"><div class="lesson"><b>📚 الدرس 1: كودي بيجمع التفاح 🍎</b><br>1- افتح سكراتش بالعربي ودوس إنشاء<br>2- اختار القطة 🐱 والتفاحة 🍎<br>3- ركب: <span style="background:#FFD500;padding:2px 6px;border-radius:8px">عند النقر على العلم الأخضر</span> + <span style="background:#4C97FF;color:white;padding:2px 6px;border-radius:8px">تحرك 10 خطوة</span><br>4- إذا لمس التفاحة؟ غيّر النقاط بمقدار 1<br>5- دوس العلم الأخضر 🚩 وجرب!</div>
+<div class="card">
+<div class="lesson"><b>📚 الدرس 1: كودي بيجمع التفاح 🍎</b><br>1- افتح سكراتش بالعربي ودوس إنشاء<br>2- اختار القطة 🐱 والتفاحة 🍎<br>3- ركب: <span style="background:#FFD500;padding:2px 6px;border-radius:8px">عند النقر على العلم الأخضر</span> + <span style="background:#4C97FF;color:white;padding:2px 6px;border-radius:8px">تحرك 10 خطوة</span><br>4- إذا لمس التفاحة؟ غيّر النقاط بمقدار 1<br>5- دوس العلم الأخضر 🚩 وجرب!</div>
 <div class="lesson"><b>📚 الدرس 2: كودي بيهرب من الحيطة 🧱</b><br>1- حط حيطة بنية 🧱<br>2- ركب: إذا لمس الحيطة؟ ارجع 20 خطوة + قل "أوووف!"<br>3- جرب تخلي كودي يهرب من غير ما يخبط!</div>
-<div class="lesson"><b>📚 الدرس 3: اعمل لعبتك انت! 🎮</b><br>فكر في لعبة نفسك فيها، ارسم الشخصية، ركب المكعبات، وابعتها لصحابك!<br>مثال: قطة بتجمع نجوم، أو سمكة بتهرب من القرش 🦈</div>
+<div class="lesson"><b>📚 الدرس 3: اعمل لعبتك انت! 🎮</b><br>فكر في لعبة نفسك فيها، ارسم الشخصية، ركب المكعبات، وابعتها لصحابك!</div>
 <button class="btn b-green" onclick="switchMode('beginner')">🔙 ارجع لمزرعة كودي</button>
 </div>
 </div>
@@ -84,6 +85,8 @@ input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-si
 </div>
 
 <div id="certScreen" class="hidden"><div id="cert"><div style="font-size:50px">🦁💚</div><h2>🏆 شهادة <span id="certLevel">مبتدئ</span> 🏆</h2><p>البطل</p><h1 id="certName" style="color:#2E7D32">رضا</h1><p id="certText">خلص مستوى المبتدئ!</p><p><b><span id="certStars">0</span> نجمة ⭐</b></p></div><button class="btn b-green" onclick="window.print()">🖨️ اطبع</button><br><button class="btn b-orange" onclick="backToGame()">🔙 ارجع</button></div>
+
+<div id="scratchCertScreen" class="hidden"><div id="cert" style="border-color:#FF8C1A"><div style="font-size:50px">🐱🧡</div><h2>🏆 شهادة سكراتش 🏆</h2><p>البطل</p><h1 id="scratchCertName" style="color:#E65100">رضا</h1><p>عمل أول لعبة في سكراتش بالعربي!</p><p><b>مطور ألعاب صغير 🎮</b></p></div><button class="btn b-green" onclick="window.print()">🖨️ اطبع</button><br><button class="btn b-orange" onclick="backFromScratchCert()">🔙 ارجع</button></div>
 
 <script>
 let audioCtx=null,soundOn=true;
@@ -110,6 +113,8 @@ cur=0; resetCmds(); document.getElementById('freeInfo').classList.toggle('hidden
 }
 function setFreeTool(t){freeTool=t; document.getElementById('freeToolName').innerText=t=='wall'?'حيطة 🧱':'هدف 🍎'; playSound('click');}
 function clearFree(){freeLevel.walls=[]; freeLevel.goal=[0,5]; resetCmds();}
+function showScratchCert(){document.getElementById('gameScreen').classList.add('hidden'); document.getElementById('scratchCertScreen').classList.remove('hidden'); document.getElementById('scratchCertName').innerText=name; playSound('win');}
+function backFromScratchCert(){document.getElementById('scratchCertScreen').classList.add('hidden'); document.getElementById('gameScreen').classList.remove('hidden');}
 function draw(){let L=getLevels()[cur]; document.getElementById('levelTitle').innerText=L.title; document.getElementById('levelNum').innerText=mode=='free'?1:cur+1; document.getElementById('totalLevels').innerText=mode=='free'?1:getLevels().length; document.getElementById('levelHint').innerText=L.hint||""; document.getElementById('progBar').style.width=Math.round((cur+1)/getLevels().length*100)+"%"; let map=document.getElementById('levelMap'); map.innerHTML=""; if(mode!='free'){for(let i=0;i<getLevels().length;i++){let s=document.createElement('span'); s.className='levelBtn'+(i==cur?' current':'')+(i<finished[mode]?' done':''); s.innerText=i+1; s.onclick=()=>{cur=i; resetCmds();}; map.appendChild(s);}} let showZig=L.isZig; document.getElementById('zigInfo').classList.toggle('hidden',!showZig); if(showZig){document.getElementById('pattern').innerHTML=L.pattern.map(p=>'<span class="pcmd">'+(p=='قدام'?'⬆️ ':p=='يمين'?'➡️ ':p=='شمال'?'⬅️ ':'⬇️ ')+p+'</span>').join(''); document.getElementById('zigProgress').innerText=cmds.length+' / '+L.pattern.length;} let g=document.getElementById('grid'); g.innerHTML=""; for(let r=0;r<6;r++) for(let c=0;c<6;c++){let d=document.createElement('div'); d.className='cell'; let w=L.walls.some(x=>x[0]==r&&x[1]==c); if(w){d.classList.add('wall'); d.innerText='🧱';} else if(r==L.goal[0]&&c==L.goal[1]){d.classList.add('goal'); d.innerText=L.e;} else if(r==pos[0]&&c==pos[1]){d.classList.add('hero'); d.innerText='🦁';} d.onclick=()=>{if(mode=='free'){if(freeTool=='wall'){let idx=L.walls.findIndex(x=>x[0]==r&&x[1]==c); if(idx>=0) L.walls.splice(idx,1); else L.walls.push([r,c]);} else L.goal=[r,c]; pos=[...L.start]; draw(); playSound('click');}}; g.appendChild(d);}}
 function addCmd(c){initAudio(); cmds.push(c); renderCmds(); playSound('move'); if(getLevels()[cur].isZig) draw();}
 function renderCmds(){document.getElementById('commands').innerHTML=cmds.length?cmds.map(c=>'<span class="cmd">'+c+'</span>').join(''):'لسه مفيش أوامر';}
