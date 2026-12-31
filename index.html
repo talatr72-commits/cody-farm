@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مزرعة كودي + سكراتش</title>
+<title>مزرعة كودي + سكراتش عربي</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:#E8F5E9;text-align:center;padding:0 10px 20px}
@@ -37,13 +37,13 @@ input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-si
 </style>
 </head>
 <body>
-<div class="header"><h1>💚 مزرعة كودي 🦁 + 🐱 سكراتش</h1><p>اتعلم البرمجة - وبعدين اصنع لعبتك بنفسك</p></div>
+<div class="header"><h1>💚 مزرعة كودي 🦁 + 🐱 سكراتش عربي</h1><p>اتعلم البرمجة - وبعدين اصنع لعبتك بنفسك بالعربي</p></div>
 
 <div id="startScreen" class="card">
 <h2 style="color:#2E7D32">أهلا بيك يا بطل! 👋</h2>
 <input id="playerName" placeholder="اكتب اسمك..." />
 <br><br><button class="btn b-green" onclick="startGame()">ابدأ اللعب ▶️</button>
-<p style="color:#888;font-size:13px">مبتدئ ➜ متوسط ➜ صعب ➜ سكراتش</p>
+<p style="color:#888;font-size:13px">مبتدئ ➜ متوسط ➜ صعب ➜ سكراتش عربي</p>
 </div>
 
 <div id="gameScreen" class="hidden">
@@ -52,19 +52,20 @@ input{width:90%;padding:12px;border-radius:12px;border:2px solid #4CAF50;font-si
 <span class="tab locked" id="tabMid" onclick="switchMode('medium')">🟡 متوسط 🔒</span>
 <span class="tab locked" id="tabHard" onclick="switchMode('hard')">🔴 صعب 🔒</span>
 <span class="tab" id="tabFree" onclick="switchMode('free')">🛠️ برنامجي</span>
-<span class="tab" id="tabScratch" onclick="switchMode('scratch')" style="background:#FF8C1A;color:white">🐱 سكراتش</span>
+<span class="tab" id="tabScratch" onclick="switchMode('scratch')" style="background:#FF8C1A;color:white">🐱 سكراتش عربي</span>
 </div>
 
-<!-- شاشة سكراتش -->
+<!-- شاشة سكراتش عربي -->
 <div id="scratchScreen" class="hidden">
 <div class="card" style="border:3px solid #FF8C1A">
-<h2 style="color:#FF8C1A">🐱 اتعلم سكراتش - اصنع لعبتك!</h2>
-<p>سكراتش بيركب مكعبات زي الليجو، مش بيكتب كود</p>
-<button class="btn b-scratch" onclick="window.open('https://scratch.mit.edu/projects/editor/','_blank')">🚀 افتح سكراتش وابدأ لعبتك</button>
-<button class="btn b-blue" onclick="window.open('https://scratch.mit.edu/','_blank')">🌐 موقع سكراتش</button>
+<h2 style="color:#FF8C1A">🐱 اتعلم سكراتش بالعربي - اصنع لعبتك!</h2>
+<p>سكراتش بيركب مكعبات زي الليجو، مش بيكتب كود - ودلوقتي بالعربي!</p>
+<button class="btn b-scratch" onclick="window.open('https://scratch.mit.edu/projects/editor/?locale=ar','_blank')">🚀 افتح سكراتش بالعربي وابدأ لعبتك</button>
+<button class="btn b-blue" onclick="window.open('https://scratch.mit.edu/?locale=ar','_blank')">🌐 موقع سكراتش بالعربي</button>
+<p style="font-size:12px;color:#888">هيفتح بالعربي على طول من غير ما تغير اللغة</p>
 </div>
-<div class="card"><div class="lesson"><b>📚 الدرس 1: كودي بيجمع التفاح 🍎</b><br>1- افتح سكراتش ودوس Create<br>2- اختار القطة 🐱 والتفاحة 🍎<br>3- ركب: <span style="background:#FFD500;padding:2px 6px;border-radius:8px">لما تدوس العلم الأخضر</span> + <span style="background:#4C97FF;color:white;padding:2px 6px;border-radius:8px">تحرك 10</span><br>4- لو لمس التفاحة؟ زود النقطة 1<br>5- دوس العلم الأخضر 🚩 وجرب!</div>
-<div class="lesson"><b>📚 الدرس 2: كودي بيهرب من الحيطة 🧱</b><br>1- حط حيطة بنية 🧱<br>2- ركب: لو لمس الحيطة؟ ارجع 20 خطوة + قول "أوووف!"<br>3- جرب تخلي كودي يهرب من غير ما يخبط!</div>
+<div class="card"><div class="lesson"><b>📚 الدرس 1: كودي بيجمع التفاح 🍎</b><br>1- افتح سكراتش بالعربي ودوس إنشاء<br>2- اختار القطة 🐱 والتفاحة 🍎<br>3- ركب: <span style="background:#FFD500;padding:2px 6px;border-radius:8px">عند النقر على العلم الأخضر</span> + <span style="background:#4C97FF;color:white;padding:2px 6px;border-radius:8px">تحرك 10 خطوة</span><br>4- إذا لمس التفاحة؟ غيّر النقاط بمقدار 1<br>5- دوس العلم الأخضر 🚩 وجرب!</div>
+<div class="lesson"><b>📚 الدرس 2: كودي بيهرب من الحيطة 🧱</b><br>1- حط حيطة بنية 🧱<br>2- ركب: إذا لمس الحيطة؟ ارجع 20 خطوة + قل "أوووف!"<br>3- جرب تخلي كودي يهرب من غير ما يخبط!</div>
 <div class="lesson"><b>📚 الدرس 3: اعمل لعبتك انت! 🎮</b><br>فكر في لعبة نفسك فيها، ارسم الشخصية، ركب المكعبات، وابعتها لصحابك!<br>مثال: قطة بتجمع نجوم، أو سمكة بتهرب من القرش 🦈</div>
 <button class="btn b-green" onclick="switchMode('beginner')">🔙 ارجع لمزرعة كودي</button>
 </div>
